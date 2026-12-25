@@ -178,9 +178,9 @@ const openSlider = () => {
   history.pushState({ lightboxOpen: true }, '');
 };
 
-window.addEventListener('popstate', (e) => {
-  if (!e.state?.lightboxOpen) hideSlider();
-});
+// 열린 채로 새로고침하면 이전 기록에도 lightboxOpen 상태가 남는다. 그 값을 보고
+// 판단하면 닫기가 먹지 않으므로, 열려 있을 때 기록이 이동하면 무조건 닫는다.
+window.addEventListener('popstate', hideSlider);
 
 images.forEach((img, idx) => {
   img.style.cursor = 'pointer';
